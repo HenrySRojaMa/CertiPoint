@@ -1,4 +1,6 @@
 ﻿using ApplicationDomain;
+using CertiPoint.Middlewares;
+using EntitiesDomain.Entities;
 using EntitiesDomain.Queries;
 using EntitiesDomain.Responses;
 using EntitiesDomain.Utils;
@@ -18,6 +20,13 @@ namespace CertiPoint.Controllers
         {
             _system = system;
         }
+
+        [HttpPost("token_checker")]
+        public IActionResult TokenChecker()
+        {
+            return Ok();
+        }
+
         [AllowAnonymous]
         [HttpGet("catalogs_list")]
         public async Task<IActionResult> ListCatalogsController([FromQuery] CatalogListQuery query)
@@ -51,5 +60,23 @@ namespace CertiPoint.Controllers
             return Ok(response.Result());
         }
 
+        [AllowAnonymous]
+        [HttpPost("token_refresh")]
+        public IActionResult RefreshToken()
+        {
+            Response<LoggedInUser> response = new();
+            try
+            {
+                string? refreshToken = Request.Cookies["RefreshToken"];
+                if (string.IsNullOrEmpty(refreshToken)) return Unauthorized();
+                response.Message = "Ok";
+                response.Data = TokenHandler.RefreshToken(refreshToken);
+            }
+            catch (Exception ex)
+            {
+                response.AddError(ex, currentClass, nameof(RefreshToken));
+            }
+            return Ok(response.Result());
+        }
     }
 }
