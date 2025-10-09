@@ -30,6 +30,7 @@ if (Environment.GetEnvironmentVariable("AddAuthorization") == "Y")
 builder.Services.AddControllers(options =>
 {
     if (Environment.GetEnvironmentVariable("AddExceptionLog") == "Y") options.Filters.Add<RequestResult>();
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
 });
 
 builder.Services.AddOpenApi();
@@ -44,11 +45,19 @@ builder.Services.Scan(scan => scan
     .AsImplementedInterfaces()
     .WithScopedLifetime());
 
+builder.Services.AddCors(options => { 
+    options.AddPolicy("AllowAllOrigins", policy => { policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod(); });
+    //AllowCredentials to httpOnly cookies, can't use AllowAnyOrigin with it
+    options.AddPolicy("AllowAngularApp", policy => { policy.WithOrigins(Environment.GetEnvironmentVariable("FrontEndHost")).AllowAnyHeader().AllowAnyMethod().AllowCredentials(); });
+
+});
+
 var app = builder.Build();
 
 if (Environment.GetEnvironmentVariable("AddExceptionLog") == "Y") app.UseMiddleware<RequestLogger>();
-app.UseAuthentication();
-app.UseAuthorization();
+
+app.UseCors("AllowAllOrigins");
+//app.UseCors("AllowAngularApp");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -59,6 +68,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

@@ -25,7 +25,8 @@
         "ConnectionString": "Data Source=localhost\\SQLEXPRESS;Initial Catalog=CertiPoint;Integrated Security=True;Trust Server Certificate=True",
         "SecurityKey": "",
         "AddAuthorization": "N",
-        "AddExceptionLog": "N"
+        "AddExceptionLog": "N",
+        "FrontEndHost": "http://localhost:4200"
       }
     }
   },
