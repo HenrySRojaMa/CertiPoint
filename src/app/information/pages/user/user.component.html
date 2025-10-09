@@ -1,0 +1,57 @@
+<div class="grid grid-cols-10 p-5 h-screen" [class.h-[90vh]]="!register" [class.h-screen]="register">
+
+    <div *ngIf="register" class="block md:hidden col-span-3 py-5">
+        <img src="../../../../assets/Watermark.png">
+    </div>
+
+    <div class="col-span-7  md:col-span-3 p-5" [class.col-span-full]="!register">
+        <h2 class="text-xl md:text-4xl font-bold">Personal Information</h2>
+        <p class="md:mt-1 text-gray-500">Use a permanent address where you can receive mail.</p>
+        <div class="hidden md:block h-4/6 content-center" *ngIf="register">
+            <img src="../../../../assets/Watermark.png">
+        </div>
+    </div>
+
+    <div class="divider col-span-full md:col-span-1 md:divider-horizontal"></div>
+
+    <form class="col-span-full md:col-span-6 p-5 md:h-full md:overflow-y-auto" [formGroup]="registerForm" (ngSubmit)="save()">
+
+        <div class="grid grid-cols-6 gap-x-6 gap-y-8">
+
+            <app-input [form]="registerForm" name="names" text="Names" [span]="['3']"></app-input>
+
+            <app-input [form]="registerForm" name="lastNames" text="Surnames" [span]="['3']"></app-input>
+
+            <app-input [form]="registerForm" name="idNumber" text="Id Number" [span]="['2']" [justNumber]="true"></app-input>
+
+            <app-input [form]="registerForm" name="phoneNumber" text="Phone number" [span]="['2']" [justNumber]="true"></app-input>
+
+            <app-input [type]="'date'" [form]="registerForm" name="dateBirth" text="Birthday" [span]="['2']"></app-input>
+
+            <app-input [type]="'email'" [form]="registerForm" name="email" text="Email address" [span]="['4']"></app-input>
+
+            <div class="col-span-2 hidden sm:block"></div>
+
+            <app-select *ngIf="ready" [form]="registerForm" [list]="countries" (value)="onCountryChange()" name="idCatCountry" text="Country" [span]="['2']"></app-select>
+
+            <app-select *ngIf="ready" [form]="registerForm" [list]="states" (value)="onStateChange()" name="idCatState" text="State" [span]="['2']"></app-select>
+
+            <app-select *ngIf="ready" [form]="registerForm" [list]="cities" (value)="onCityChange()" name="idCatCity" text="City" [span]="['2']"></app-select>
+
+            <app-input [type]="'password'" [form]="registerForm" name="password" text="Password" [span]="['3']" (sValue)="cleanPassword()"></app-input>
+
+            <app-input [type]="'password'" [form]="registerForm" name="password2" text="Confirm" [span]="['3']" *ngIf="registerForm.get('password')?.value || register"></app-input>
+
+        </div>
+
+        <div class="divider"></div>
+        
+        <p class="label text-error" [class.hidden]="!validator.isInvalidForm()" [textContent]="validator.getFormTextError()"></p>
+
+        <!-- <div>{{registerForm.value | json}}</div> -->
+
+        <div class="mt-6 flex items-center justify-end gap-x-6">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>

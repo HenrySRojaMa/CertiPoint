@@ -1,0 +1,34 @@
+<fieldset *ngIf="form;else noForm" class="fieldset" [formGroup]="form">
+
+    <legend class="fieldset-legend" [textContent]="text"></legend>
+
+    <div *ngIf="i!=null; else noArray" class="w-full" [formArrayName]="name">
+        <input [type]="type" class="input w-full" [placeholder]="text" [formControlName]="i"
+            [class.input-error]="validator.isInvalidField(this.name, this.i)" [attr.min]="min" [attr.max]="max"
+            [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
+            [appDecimalInput]="justNumber" [iType]="type" />
+    </div>
+
+    <ng-template #noArray>
+        <input [type]="type" class="input w-full" [placeholder]="text" [formControlName]="name"
+            [class.input-error]="validator.isInvalidField(this.name)" [attr.min]="min" [attr.max]="max"
+            [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
+            [appDecimalInput]="justNumber" [iType]="type" />
+    </ng-template>
+
+    <p class="label text-error" [class.hidden]="!validator.isInvalidField(this.name, this.i)"
+        [textContent]="this.validator.getfieldTextError(this.name, this.i)"></p>
+
+</fieldset>
+
+<ng-template #noForm>
+    <fieldset class="fieldset">
+
+        <legend class="fieldset-legend" [textContent]="text"></legend>
+
+        <input [type]="type" class="input w-full" [placeholder]="text" [attr.min]="min" [attr.max]="max" [(ngModel)]="setValue"
+            [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
+            [appDecimalInput]="justNumber" [iType]="type" />
+
+    </fieldset>
+</ng-template>

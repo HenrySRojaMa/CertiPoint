@@ -1,0 +1,53 @@
+<div class="hero min-h-screen" style="background-image: url(../../../../assets/LoginBackgroun.png); ">
+
+    <div class="hero min-h-screen hero-overlay">
+        <div class="hero-content flex-col lg:flex-row-reverse">
+            <div class="text-center lg:text-left">
+                <div class="grid sm:grid-cols-10 grid-cols-6 gap-4">
+                    <div class="col-span-4 sm:col-start-4 col-start-2 ...">
+                        <img src="../../../../assets/logo.png" style="width: 100%; height: auto;">
+                    </div>
+                </div>
+                <p class="py-6 lg:text-2xl text-white">
+                    Digital platform designed for professionals, educational institutions, and companies
+                    looking to centralize their certification processes.
+                    From courses to technical skills, we issue verifiable certificates that reflect the
+                    true value of your achievements.
+                </p>
+            </div>
+            <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
+                <div class="card-body">
+                    <form class="fieldset" autocomplete="off" (ngSubmit)="login(loginForm)" #loginForm="ngForm" (keydown.enter)="$event.preventDefault()">
+                        <!-- this is just an example of template form, is not advisable to do this, use reactive forms ,attn: HSRM -->
+                        <label class="label">Id number</label>
+                        <input type="text" placeholder="Id number"
+                        class="input"  
+                        name="idNumber"
+                        [class.input-error]="idNumber.invalid && idNumber.touched"
+                        [(ngModel)]="auth.idNumber"
+                        required
+                        minlength="10"
+                        #idNumber="ngModel"
+                        />
+                        <label class="label text-error" *ngIf="idNumber.invalid && idNumber.touched">Required</label>
+                        <label class="label">Password</label>
+                        <input type="password" placeholder="Password" 
+                        class="input"  
+                        name="password"
+                        [class.input-error]="password.invalid && password.touched"
+                        [(ngModel)]="auth.password"
+                        required
+                        minlength="10"
+                        #password="ngModel"
+                        />
+                        <label class="label text-error" *ngIf="password.invalid && password.touched">Required</label>
+                        <div><a class="link link-hover">Forgot password?</a></div>
+                        <button type="submit" class="btn btn-neutral mt-4">Login</button>
+                        <div class="divider"></div>
+                        <a type="button" class="btn btn-info" routerLink="/register">Register</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
