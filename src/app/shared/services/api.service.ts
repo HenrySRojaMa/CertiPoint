@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { catchError, firstValueFrom, Observable, Subject, switchMap, tap, throwError } from 'rxjs';
+import { catchError, Observable, of, Subject, switchMap, tap, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Dialog, Response } from '../interfaces/systemResponses.interface';
 import { LoggedInUser } from 'src/app/information/interfaces/userResponses.interface';
@@ -87,9 +87,12 @@ export class ApiService {
     return this.session.token == '' ? undefined : this.session;
   }
 
-  async tokenChecker() {
+  tokenChecker() {
     if (this.session.token) {
-      await firstValueFrom(this.post(`api/System/token_checker`));
+      return this.post(`api/System/token_checker`)
+    }
+    else {
+      return of()
     }
   }
 

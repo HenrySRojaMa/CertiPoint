@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ApiService } from './shared/services/api.service';
-import { Subscription } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +9,7 @@ import { Subscription } from 'rxjs';
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'CertiPoint';
+  checked: boolean = false;
   private suscription!: Subscription;
   success?: boolean;
   message?: string;
@@ -16,9 +17,11 @@ export class AppComponent implements OnInit, OnDestroy {
 
   constructor(private _api: ApiService) { }
 
-  async ngOnInit(): Promise<void> {
-    await this._api.tokenChecker();
-    this.suscription = this._api.dialog.subscribe(async value => {
+  ngOnInit(): void {
+    this._api.tokenChecker().pipe(
+      finalize(() => this.checked = true)
+    ).subscribe();
+    this.suscription = this._api.dialog.subscribe(value => {
       this.show++;
       this.success = value.success;
       this.message = value.message;
