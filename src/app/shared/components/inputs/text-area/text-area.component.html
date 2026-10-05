@@ -1,0 +1,31 @@
+<fieldset *ngIf="form;else noForm" class="fieldset" [formGroup]="form">
+
+    <legend class="fieldset-legend" [textContent]="text"></legend>
+
+    <div *ngIf="i!=null; else noArray" class="w-full" [formArrayName]="name">
+        <textarea class="textarea w-full" [placeholder]="text" [formControlName]="i"
+            [class.input-error]="validator.isInvalidField(this.name, this.i)" [attr.style]="BGColor"
+            [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"></textarea>
+    </div>
+
+    <ng-template #noArray>
+        <textarea class="textarea w-full" [placeholder]="text" [formControlName]="name"
+            [class.input-error]="validator.isInvalidField(this.name)" [attr.style]="BGColor"
+            [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"></textarea>
+    </ng-template>
+
+    <p class="label text-error" [class.hidden]="!validator.isInvalidField(this.name, this.i)"
+        [textContent]="this.validator.getfieldTextError(this.name, this.i)"></p>
+
+</fieldset>
+
+<ng-template #noForm>
+    <fieldset class="fieldset">
+
+        <legend class="fieldset-legend" [textContent]="text"></legend>
+
+        <textarea class="textarea w-full" [placeholder]="text" [(ngModel)]="setValue" [attr.style]="BGColor"
+        [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"></textarea>
+
+    </fieldset>
+</ng-template>

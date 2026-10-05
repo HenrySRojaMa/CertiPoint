@@ -1,5 +1,7 @@
-import { Component, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { InstitutionService } from 'src/app/shared/services/institution.service';
 import { FormValidator } from 'src/app/shared/utils/form.validator';
 
 export interface OpcionSelect<T> {
@@ -12,14 +14,17 @@ export interface OpcionSelect<T> {
   templateUrl: './select.component.html',
   styleUrls: ['./select.component.css']
 })
-export class SelectComponent<T> implements OnInit, OnChanges {
+export class SelectComponent<T> implements OnInit, OnChanges, OnDestroy {
 
   validator!: FormValidator;
   selectedValue: T | null = null;
+  private suscription!: Subscription;
 
+  @Input() enableNull: boolean = false;
   @Input() text: string = '';
   @Input() list: OpcionSelect<T>[] = [];
   @Input() setValue: T | null = null;
+  @Input() bgColor?: string;
 
   @Input() form!: FormGroup;
   @Input() name!: string;
@@ -30,6 +35,12 @@ export class SelectComponent<T> implements OnInit, OnChanges {
 
   @Output() value = new EventEmitter<T | null>();
 
+  constructor(private _institution: InstitutionService) {
+    this.suscription = _institution.colorPalette.subscribe(color => {
+      this.bgColor = color.inputColor
+    });
+  }
+
   ngOnInit(): void {
     if (!this.validator) this.validator = new FormValidator(this.form);
     this.classes = FormValidator.setFormControlSpan(this.span);
@@ -37,7 +48,7 @@ export class SelectComponent<T> implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['list'] && !(JSON.stringify(changes['list'].currentValue) === JSON.stringify(changes['list'].previousValue))) {
-      
+
       if (!this.validator) this.validator = new FormValidator(this.form);
 
       if (this.form) {
@@ -78,4 +89,12 @@ export class SelectComponent<T> implements OnInit, OnChanges {
     }
   }
 
+  get BGColor() {
+    return this._institution.getBackgroundStyle(this.bgColor);
+  }
+
+  ngOnDestroy(): void {
+    this.suscription.unsubscribe();
+  }
+  
 }

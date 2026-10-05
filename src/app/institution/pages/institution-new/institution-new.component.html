@@ -1,0 +1,37 @@
+<div class="grid grid-cols-3 md:h-full p-5" [attr.style]="BGColor">
+    <div class="col-span-full md:col-span-2 grid grid-cols-12 p-5 gap-x-6 gap-y-8 md:overflow-y-auto scrollbar-hidden">
+
+        <app-input [form]="institutionForm" name="idNumber" text="Id number" [span]="['3']" [justNumber]="true"></app-input>
+        <app-input [form]="institutionForm" name="businessName" text="Name" [span]="['6']"></app-input>
+        <app-input [type]="'date'" [form]="institutionForm" name="formationDate" text="Formation date" [span]="['3']"></app-input>
+
+        <app-select *ngIf="ready" [form]="institutionForm" [list]="countries" (value)="onCountryChange()" name="idCatCountry" text="Country" [span]="['4']"></app-select>
+        <app-select *ngIf="ready" [form]="institutionForm" [list]="states" (value)="onStateChange()" name="idCatState" text="State" [span]="['4']"></app-select>
+        <app-select *ngIf="ready" [form]="institutionForm" [list]="cities" (value)="onCityChange()" name="idCatCity" text="City" [span]="['4']"></app-select>
+
+        <app-input [form]="institutionForm" name="ubication" text="Ubication" [span]="['6']"></app-input>
+        <app-input [form]="institutionForm" name="contactNumber" text="Contact number" [span]="['3']" [justNumber]="true"></app-input>
+        <app-input [type]="'email'" [form]="institutionForm" name="contactEmail" text="Contact email" [span]="['3']"></app-input>
+        
+        <app-table [component]="searchUserComponent" [isExternalAction]="false" [setValue]="info"
+        [columns]="[{Header: 'NAMES', Property: 'names'},{Header: 'LAST NAMES', Property: 'lastNames'}]" 
+        (result)="show($event)" (edit)="show($event)" (delete)="show($event)"
+        class="col-span-full" ></app-table>
+
+        <app-image-file [form]="institutionForm" name="logo" text="Logo" [span]="['6']" (url)="setLogo($event)"></app-image-file>
+        <app-image-file [form]="institutionForm" name="iso"  text="Iso" [span]="['6']" (url)="setIso($event)"></app-image-file>
+
+        <app-input [form]="institutionForm" name="menuColor" text="Menu" [span]="['6','4','2']" (sValue)="setMenuColor()"></app-input>
+        <app-input [form]="institutionForm" name="backgroundColor" text="Background" [span]="['6','4','2']" (sValue)="setBackgroundColorColor()"></app-input>
+        <app-input [form]="institutionForm" name="inputColor" text="Input" [span]="['6','4','2']" (sValue)="setInputColor()"></app-input>
+        <app-select (value)="setTxtColor()" [list]="textColorOptions" [form]="institutionForm" name="textColor" text="Text" [span]="['6','4','2']" [enableNull]="true" ></app-select>
+        <app-input [form]="institutionForm" name="okButtonColor" text="Ok button" [span]="['6','4','2']" (sValue)="setOkButtonColor()"></app-input>
+        <app-input [form]="institutionForm" name="cancelButtonColor" text="Cancel button" [span]="['6','4','2']" (sValue)="setCancelButtonColor()"></app-input>
+
+    </div>
+    <div class="col-span-full md:col-span-1 p-5 grid grid-cols-2">
+        <app-text-area [height]="50" [form]="institutionForm" name="overview" text="Overview"></app-text-area>
+        <button class="btn col-span-1" [class.btn-primary]="!OKColor" [style]="OKColor" (click)="printForm()" ><span class="loading loading-infinity loading-xl"></span><p>Save</p></button>
+        <button class="btn col-span-1" [class.btn-secondary]="!CANCELColor" [style]="CANCELColor"><span class="loading loading-infinity loading-xl"></span><p>Cancel</p></button>
+    </div>
+</div>

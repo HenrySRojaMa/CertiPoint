@@ -1,16 +1,16 @@
-<div class="navbar bg-base-300 shadow-sm h-[5vh] z-50">
+<nav class="navbar bg-base-300 shadow-sm h-[5vh] z-50" [attr.style]="BGColor">
     <div class="navbar-start">
         <div class="dropdown">
             <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-                <img src="../../../../assets/iso.png">
+                <img [src]="isoUrl??iso">
             </div>
-            <ul class="menu menu-xl dropdown-content bg-base-300 rounded-box z-1 mt-3 p-2 shadow">
+            <nav class="menu menu-xl dropdown-content bg-base-300 rounded-box z-1 mt-3 p-2 shadow" [attr.style]="BGColor">
                 <app-option [option]="item" *ngFor="let item of options"></app-option>
-            </ul>
+            </nav>
         </div>
     </div>
     <div class="navbar-center">
-        <img src="../../../../assets/logo.png" width="200">
+        <img [src]="logoUrl??logo" width="200">
     </div>
     <div class="navbar-end">
         <button class="btn btn-ghost btn-circle" *ngIf="loggedIn; else getout" (click)="logout()">
@@ -30,4 +30,4 @@
         </ng-template>
 
     </div>
-</div>
+</nav>

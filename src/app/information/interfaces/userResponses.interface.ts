@@ -17,3 +17,8 @@ export interface UserInformation {
     email:        string;
     idCatStatus:  number;
 }
+export interface UserByIdNumber {
+    id:           number;
+    names:        string;
+    lastNames:    string;
+}

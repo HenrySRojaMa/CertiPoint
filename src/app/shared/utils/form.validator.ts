@@ -87,6 +87,10 @@ export class FormValidator {
         };
     }
 
+    static notNull(control: AbstractControl): ValidationErrors | null {
+        return control.value === null || control.value === undefined ? { required: true } : null;
+    }
+
     static setFormControlSpan(span: (string | null)[]): string {
         let classes: string = 'col-span-full';
         if (span) {

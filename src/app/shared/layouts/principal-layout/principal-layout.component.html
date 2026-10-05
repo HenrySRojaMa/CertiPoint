@@ -1,5 +1,5 @@
-<div class="h-screen flex flex-col">
-    <app-menu [options]="rootMenu"></app-menu>
+<div class="h-screen flex flex-col" [attr.data-theme]="txtColor">
+    <app-menu [isoUrl]="iso" [logoUrl]="logo" [options]="rootMenu" [bgColor]="bgColor"></app-menu>
     <main class="flex-1 overflow-auto">
         <router-outlet></router-outlet>
     </main>

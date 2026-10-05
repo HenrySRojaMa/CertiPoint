@@ -1,0 +1,13 @@
+<fieldset class="fieldset">
+    <legend class="fieldset-legend" [textContent]="text"></legend>
+    <input [disabled]="disabled" (click)="markAsTaouched()" [attr.style]="BGColor" *ngIf="!urlFile;else image" type="file" accept="image/*" 
+    class="file-input w-full" [class.file-input-error]="validator.isInvalidField(this.name, this.i)" (change)="onFileSelected($event)">
+    <ng-template #image>
+        <div class="w-full indicator">
+            <span class="indicator-item indicator-top indicator-end badge" [class.cursor-pointer]="!disabled" (click)="clearFile()">x</span>
+            <img [attr.style]="BGColor" [src]="urlFile" class="rounded-box w-full aspect-square object-contain border border-gray-400 bg-base-100"/>
+        </div>
+    </ng-template>
+    <p class="label text-error" [class.hidden]="!validator.isInvalidField(this.name, this.i)"
+        [textContent]="this.validator.getfieldTextError(this.name, this.i)"></p>
+</fieldset>

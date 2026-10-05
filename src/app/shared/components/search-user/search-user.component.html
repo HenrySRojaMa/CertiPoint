@@ -1,0 +1,9 @@
+<h3 class="text-lg font-bold">Search User</h3>
+<div class="grid grid-cols-10 items-baseline gap-x-5">
+    <app-input [justNumber]="true" text="Id number" [span]="['7']" [setValue]="txtValue" (sValue)="idNumber = $event"></app-input>
+    <button class="btn btn-primary col-span-full md:col-span-3" (click)="searchUser()">Search</button>
+    <app-input [disabled]="true" text="Names" [span]="['5']" [setValue]="item?.names??null"></app-input>
+    <app-input [disabled]="true" text="Last Names" [span]="['5']" [setValue]="item?.lastNames??null"></app-input>
+    <button class="btn btn-secondary col-span-3 col-start-2" (click)="clear()">Clear</button>
+    <button class="btn btn-primary col-span-3 col-start-7" (click)="send()">OK</button>
+</div>

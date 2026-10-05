@@ -4,16 +4,16 @@
 
     <div *ngIf="i!=null; else noArray" class="w-full" [formArrayName]="name">
         <select class="select w-full" (change)="onChange($event)" [formControlName]="i"
-            [class.select-error]="validator.isInvalidField(name,i)">
-            <option disabled [ngValue]=null>Select</option>
+            [attr.style]="BGColor" [class.select-error]="validator.isInvalidField(name,i)">
+            <option [disabled] = "!enableNull" [ngValue]=null>Select</option>
             <option *ngFor="let item of list" [ngValue]="item.key">{{item.label}}</option>
         </select>
     </div>
 
     <ng-template #noArray>
-        <select class="select w-full" (change)="onChange($event)" [formControlName]="name"
-            [class.select-error]="validator.isInvalidField(name)">
-            <option disabled [ngValue]=null>Select</option>
+        <select class="select w-full text-base-content" (change)="onChange($event)" [formControlName]="name"
+            [attr.style]="BGColor" [class.select-error]="validator.isInvalidField(name)">
+            <option [disabled] = "!enableNull" [ngValue]=null>Select</option>
             <option *ngFor="let item of list" [ngValue]="item.key">{{item.label}}</option>
         </select>
     </ng-template>
@@ -27,8 +27,8 @@
 
         <legend class="fieldset-legend" [textContent]="text"></legend>
 
-        <select #combo class="select w-full" [(ngModel)]="selectedValue" (ngModelChange)="value.emit($event)">
-            <option disabled [ngValue]=null>Select</option>
+        <select #combo class="select w-full" [(ngModel)]="selectedValue" (ngModelChange)="value.emit($event)" [attr.style]="BGColor">
+            <option [disabled] = "!enableNull" [ngValue]=null>Select</option>
             <option *ngFor="let item of list" [ngValue]="item.key">{{item.label}}</option>
         </select>
 

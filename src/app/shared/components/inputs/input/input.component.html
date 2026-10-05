@@ -6,14 +6,14 @@
         <input [type]="type" class="input w-full" [placeholder]="text" [formControlName]="i"
             [class.input-error]="validator.isInvalidField(this.name, this.i)" [attr.min]="min" [attr.max]="max"
             [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
-            [appDecimalInput]="justNumber" [iType]="type" />
+            [appDecimalInput]="justNumber" [iType]="type" [attr.style]="BGColor"/>
     </div>
 
     <ng-template #noArray>
         <input [type]="type" class="input w-full" [placeholder]="text" [formControlName]="name"
             [class.input-error]="validator.isInvalidField(this.name)" [attr.min]="min" [attr.max]="max"
             [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
-            [appDecimalInput]="justNumber" [iType]="type" />
+            [appDecimalInput]="justNumber" [iType]="type" [attr.style]="BGColor"/>
     </ng-template>
 
     <p class="label text-error" [class.hidden]="!validator.isInvalidField(this.name, this.i)"
@@ -28,7 +28,7 @@
 
         <input [type]="type" class="input w-full" [placeholder]="text" [attr.min]="min" [attr.max]="max" [(ngModel)]="setValue"
             [attr.step]="step" [attr.minlength]="minlength" [attr.maxlength]="maxlength" (input)="handleInput($event)"
-            [appDecimalInput]="justNumber" [iType]="type" />
+            [appDecimalInput]="justNumber" [iType]="type" [attr.style]="BGColor" [disabled]="disabled"/>
 
     </fieldset>
 </ng-template>

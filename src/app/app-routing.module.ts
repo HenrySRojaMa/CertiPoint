@@ -5,6 +5,8 @@ import { HomeComponent } from './shared/pages/home/home.component';
 import { LoginComponent } from './shared/pages/login/login.component';
 import { loggedInGuard, loginGuard } from './shared/guards/login.guard';
 import { UserComponent } from './information/pages/user/user.component';
+import { InstitutionPrincipalComponent } from './institution/pages/institution-principal/institution-principal.component';
+import { InstitutionNewComponent } from './institution/pages/institution-new/institution-new.component';
 
 const routes: Routes = [
   {
@@ -27,14 +29,31 @@ const routes: Routes = [
       },
       {
         path: "information",
-        loadChildren: ()=>import("./information/information.module").then(m => m.InformationModule),
+        loadChildren: () => import("./information/information.module").then(m => m.InformationModule),
         canActivate: [loggedInGuard]
       },
       {
-        path: "**",
-        redirectTo: ""
+        path: "institution",
+        children: [
+          {
+            path: "",
+            component: InstitutionPrincipalComponent,
+          },
+          {
+            path: "new",
+            component: InstitutionNewComponent
+          }
+        ]
       }
     ]
+  },
+  {
+    path: "institution/:idNumber",
+    loadChildren: () => import("./institution/institution.module").then(m => m.InstitutionModule),
+  },
+  {
+    path: "**",
+    redirectTo: ""
   }
 ];
 

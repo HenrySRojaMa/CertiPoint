@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { Response } from '../interfaces/systemResponses.interface';
-import { LoggedInUser, UserInformation } from 'src/app/information/interfaces/userResponses.interface';
+import { LoggedInUser, UserByIdNumber, UserInformation } from 'src/app/information/interfaces/userResponses.interface';
 import { Observable, tap } from 'rxjs';
 import { LoginRequest, SetUserRquest } from 'src/app/information/interfaces/userRequests.interface';
 
@@ -30,6 +30,10 @@ export class UserService {
 
   getUser(): Observable<Response<UserInformation>> {
     return this._apiService.get<Response<UserInformation>>(this.base);
+  }
+
+  getUserByIdNumber(idNumber: string): Observable<Response<UserByIdNumber>> {
+    return this._apiService.get<Response<UserByIdNumber>>(`${this.base}/by_id_number`, { params: { idNumber: idNumber }, error: true });
   }
 
 }

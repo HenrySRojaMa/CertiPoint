@@ -1,5 +1,7 @@
-import { Component, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { InstitutionService } from 'src/app/shared/services/institution.service';
 import { FormValidator } from 'src/app/shared/utils/form.validator';
 
 @Component({
@@ -7,13 +9,16 @@ import { FormValidator } from 'src/app/shared/utils/form.validator';
   templateUrl: './input.component.html',
   styleUrls: ['./input.component.css']
 })
-export class InputComponent implements OnInit, OnChanges {
+export class InputComponent implements OnInit, OnChanges, OnDestroy {
 
   validator!: FormValidator;
+  private suscription!: Subscription;
 
   @Input() type: string = 'text';
   @Input() text: string = '';
   @Input() setValue: string | null = null;
+  @Input() bgColor?: string;
+  @Input() disabled: boolean = false;
 
   @Input() form!: FormGroup;
   @Input() name!: string;
@@ -32,6 +37,12 @@ export class InputComponent implements OnInit, OnChanges {
 
   @Output() sValue = new EventEmitter<string>();
   @Output() nValue = new EventEmitter<number | null>();
+
+  constructor(private _institution: InstitutionService) {
+    this.suscription = _institution.colorPalette.subscribe(color => {
+      this.bgColor = color.inputColor
+    });
+  }
 
   ngOnInit(): void {
     this.validator = new FormValidator(this.form);
@@ -96,6 +107,14 @@ export class InputComponent implements OnInit, OnChanges {
     this.sValue.emit(input.value);
     this.nValue.emit(input.value == '' ? null : +input.value);
 
+  }
+
+  get BGColor() {
+    return this._institution.getBackgroundStyle(this.bgColor);
+  }
+
+  ngOnDestroy(): void {
+    this.suscription.unsubscribe();
   }
 
 }
