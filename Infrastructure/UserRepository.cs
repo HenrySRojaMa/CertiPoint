@@ -104,5 +104,31 @@ namespace Infrastructure
             return response;
         }
 
+        public async Task<Response<UserByIdNumber>> GetUserByIdNumberProcedure(string idNumber)
+        {
+            Response<UserByIdNumber> response = new();
+            try
+            {
+                Response<List<UserByIdNumber>> user = await _dataBase.Query<UserByIdNumber>("sp_GetUserByNumberId", new { idNumber = idNumber });
+                if (response.IsOk(user))
+                {
+                    if (user.Data.Count == 0)
+                    {
+                        response.Code = System.Net.HttpStatusCode.NotFound;
+                        response.Message = "The requested data does not exist";
+                    }
+                    else
+                    {
+                        response.Data = user.Data.First();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                response.AddError(ex, currentClass, nameof(GetUserByIdNumberProcedure));
+            }
+            return response;
+        }
+
     }
 }

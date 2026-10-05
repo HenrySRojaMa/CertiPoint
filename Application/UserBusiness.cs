@@ -58,5 +58,18 @@ namespace Application
             return response;
         }
 
+        public async Task<Response<UserByIdNumber>> GetUserByIdNumberService(string idNumber)
+        {
+            Response<UserByIdNumber> response = new();
+            try
+            {
+                response = await _user.GetUserByIdNumberProcedure(idNumber);
+            }
+            catch (Exception ex)
+            {
+                response.AddError(ex, currentClass, nameof(GetUserByIdNumberService));
+            }
+            return response;
+        }
     }
 }

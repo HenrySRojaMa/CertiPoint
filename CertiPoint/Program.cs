@@ -44,6 +44,8 @@ builder.Services.Scan(scan => scan
     .AddClasses()
     .AsImplementedInterfaces()
     .WithScopedLifetime());
+//builder.Services.AddAutoMapper(typeof(InstitutionProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(SystemBusiness).Assembly);
 
 builder.Services.AddCors(options => { 
     options.AddPolicy("AllowAllOrigins", policy => { policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod(); });
@@ -56,8 +58,8 @@ var app = builder.Build();
 
 if (Environment.GetEnvironmentVariable("AddExceptionLog") == "Y") app.UseMiddleware<RequestLogger>();
 
-app.UseCors("AllowAllOrigins");
-//app.UseCors("AllowAngularApp");
+//app.UseCors("AllowAllOrigins");
+app.UseCors("AllowAngularApp");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

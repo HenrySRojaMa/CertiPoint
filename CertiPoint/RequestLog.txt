@@ -1,0 +1,4 @@
+{"id":"21469a7e-f64a-4f72-918c-8ace88e16ccc","path":"/api/Institution","Params":{},"body":{"id":0,"idNumber":"0000000000","businessName":"string","ubication":"string","idCatCountry":0,"idCatState":0,"idCatCity":0,"contactNumber":"string","contactEmail":"string","formationDate":"2025-10-18T02:51:17.899Z","logo":"string","iso":"string","colorPalette":"string","overview":"string","menuColor":"string1","backgroundColor":"string2","inputColor":"string3","textColor":"string4","okButtonColor":"string5","cancelButtonColor":"string6"}}
+{"id":"c9ef6993-9ce3-4c10-b496-366797f8ff46","path":"/api/Institution","Params":{"id":"1"},"body":null}
+{"id":"9042a249-23bf-43f8-87d6-faca943a3213","path":"/api/Institution","Params":{"id":"1"},"body":null}
+{"id":"2f4c4ad9-4917-4cf2-a2e7-63a54d246867","path":"/api/Institution","Params":{"id":"1"},"body":null}

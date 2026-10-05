@@ -23,9 +23,9 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "ConnectionString": "Data Source=localhost\\SQLEXPRESS;Initial Catalog=CertiPoint;Integrated Security=True;Trust Server Certificate=True",
-        "SecurityKey": "",
+        "SecurityKey": "sdcasdcasdcsdcasdcasdcsdcasdcassdcasdcasdcasdcasdc",
         "AddAuthorization": "N",
-        "AddExceptionLog": "N",
+        "AddExceptionLog": "Y",
         "FrontEndHost": "http://localhost:4200"
       }
     }

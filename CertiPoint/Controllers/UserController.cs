@@ -99,5 +99,19 @@ namespace CertiPoint.Controllers
             return Ok(response.Result());
         }
 
+        [HttpGet("by_id_number")]
+        public async Task<IActionResult> GetUserByIdNumberController(string idNumber)
+        {
+            Response<UserByIdNumber> response = new();
+            try
+            {
+                response = await _user.GetUserByIdNumberService(idNumber);
+            }
+            catch (Exception ex)
+            {
+                response.AddError(ex, currentClass, nameof(GetUserByIdNumberController));
+            }
+            return Ok(response.Result());
+        }
     }
 }

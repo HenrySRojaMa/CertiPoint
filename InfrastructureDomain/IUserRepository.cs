@@ -11,5 +11,6 @@ namespace InfrastructureDomain
         Task<Response<int>> SetUserProcedure(SetUserRequest request);
         Task<Response<LoggedInUser>> LoginProcedure(LoginQuery query);
         Task<Response<User>> GetUserByIdProcedure(int id);
+        Task<Response<UserByIdNumber>> GetUserByIdNumberProcedure(string idNumber);
     }
 }
